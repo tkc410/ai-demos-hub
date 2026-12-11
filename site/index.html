@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI demos: five common AI failure modes, and code that addresses them</title>
+<meta name="description" content="Five open-source demos: prompt injection, runaway agents, private data in prompts, multi-agent harnesses, and AI pipeline review. They run in your browser.">
+<style>
+:root{--bg:#f8fafc;--card:#fff;--fg:#0f172a;--muted:#475569;--line:#e2e8f0;--accent:#2563eb;--tag:#eef2ff;--tag-fg:#3730a3;--ok:#047857}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1120;--card:#111827;--fg:#e5e7eb;--muted:#9ca3af;--line:#1f2937;--accent:#93c5fd;--tag:#1e1b4b;--tag-fg:#c7d2fe;--ok:#34d399}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:0 auto;padding:48px 20px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}.lede{color:var(--muted);max-width:720px;margin:0 0 28px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column}
+.problem{align-self:flex-start;font-size:12px;font-weight:600;background:var(--tag);color:var(--tag-fg);padding:2px 8px;border-radius:999px}
+.card h2{font-size:19px;margin:10px 0 6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.card h2 a{color:inherit;text-decoration:none}
+.card p{margin:0 0 10px;color:var(--muted)}.card .result{color:var(--ok);font-weight:500}.card .try{font-size:14px}
+.links{margin-top:auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px}.links a{color:var(--accent)}
+.btn{background:var(--accent);color:var(--card)!important;text-decoration:none;padding:7px 12px;border-radius:8px;font-weight:600}
+code{font:12px ui-monospace,Menlo,monospace;color:var(--muted)}
+.how{margin-top:36px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:14px;max-width:780px}.how h3{color:var(--fg);font-size:15px;margin:0 0 6px}
+.how a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<h1>Five common AI failure modes, and code that addresses them</h1>
+<p class="lede">Each demo takes one problem most AI teams run into and handles it with plain, testable code around the model, not with a cleverer prompt.
+They are live: the real Python code from each repository runs in your browser.</p>
+<div class="grid">
+<!-- DEMOS -->
+</div>
+<section class="how">
+<h3>How these demos run</h3>
+<p>The page loads Python compiled to WebAssembly (<a href="https://pyodide.org">Pyodide</a>) plus each demo's code, then answers the demo's API calls inside your browser tab.
+The first visit downloads about 12 MB, which your browser then caches. Every demo uses a deterministic mock model, so no API keys are involved and results are repeatable.
+Nothing you type is sent to a server. The one exception is a PR link in the compliance console: your browser fetches that PR from GitHub's public API.</p>
+</section>
+</main>
+</body>
+</html>

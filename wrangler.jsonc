@@ -1,0 +1,9 @@
+// Static assets only: no Worker code runs, so this stays on Cloudflare's free plan
+// (static asset requests are free and unlimited). Build first: `npm run build`.
+{
+  "name": "ai-demos",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist", "html_handling": "auto-trailing-slash", "not_found_handling": "none" },
+  "workers_dev": true,
+  "preview_urls": false
+}
