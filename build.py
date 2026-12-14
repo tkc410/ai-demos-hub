@@ -118,11 +118,25 @@ def demo_page(repo: Path, slug: str) -> tuple[str, str]:
     return page, app
 
 
-def cards(built: list[dict]) -> str:
-    out = []
-    for d in built:
-        e = {k: html.escape(str(v)) for k, v in d.items()}
-        out.append(f"""<article class="card">
+# The landing page shows two groups: the original "AI failure mode" demos, and the forward-deployed
+# engineering toolkit. Each group is rendered as its own titled section; order within a group follows
+# the slug order here.
+GROUPS = [
+    {"id": "failure-modes", "title": "Common AI failure modes",
+     "intro": "Each demo takes one problem most AI teams run into and handles it with plain, testable code "
+              "around the model, not a cleverer prompt.",
+     "slugs": ["taintguard", "agentmeter", "piishield", "harness", "compliance-review"]},
+    {"id": "fde-toolkit", "title": "Forward-deployed engineering toolkit",
+     "intro": "Day-to-day tools for engineers and managers embedded with a customer: land in an unfamiliar "
+              "codebase, scope an ambiguous ask, understand a data dump, and report across engagements. "
+              "Each is also a Claude Code skill — the demo runs the same deterministic core the skill does.",
+     "slugs": ["repo-brief", "scope-shaper", "data-profiler", "status-rollup"]},
+]
+
+
+def _card(d: dict) -> str:
+    e = {k: html.escape(str(v)) for k, v in d.items()}
+    return f"""<article class="card">
   <div class="problem">{e['problem']}</div>
   <h2><a href="/{e['slug']}/">{e['repo']}</a></h2>
   <p>{e['pitch']}</p>
@@ -130,8 +144,30 @@ def cards(built: list[dict]) -> str:
   <p class="try"><b>Try:</b> {e['try']}</p>
   <div class="links"><a class="btn" href="/{e['slug']}/">Open the demo →</a>
     <a href="{GITHUB}/{e['repo']}">Source on GitHub</a> <code title="commit this build uses">{e['sha']}</code></div>
-</article>""")
-    return "\n".join(out)
+</article>"""
+
+
+def cards(built: list[dict]) -> str:
+    by_slug = {d["slug"]: d for d in built}
+    placed, sections = set(), []
+    for g in GROUPS:
+        chosen = [by_slug[s] for s in g["slugs"] if s in by_slug]
+        placed.update(d["slug"] for d in chosen)
+        if not chosen:
+            continue
+        cards_html = "\n".join(_card(d) for d in chosen)
+        sections.append(f"""<section class="group">
+  <h2 class="group-title">{html.escape(g['title'])}</h2>
+  <p class="group-intro">{html.escape(g['intro'])}</p>
+  <div class="grid">
+{cards_html}
+  </div>
+</section>""")
+    leftover = [d for d in built if d["slug"] not in placed]
+    if leftover:  # any demo not assigned to a group still shows up
+        sections.append('<section class="group"><h2 class="group-title">More</h2><div class="grid">\n'
+                        + "\n".join(_card(d) for d in leftover) + "\n</div></section>")
+    return "\n".join(sections)
 
 
 def main() -> None:

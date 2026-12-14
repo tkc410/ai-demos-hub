@@ -10,7 +10,10 @@
 @media (prefers-color-scheme:dark){:root{--bg:#0b1120;--card:#111827;--fg:#e5e7eb;--muted:#9ca3af;--line:#1f2937;--accent:#93c5fd;--tag:#1e1b4b;--tag-fg:#c7d2fe;--ok:#34d399}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:1040px;margin:0 auto;padding:48px 20px 64px}
-h1{font-size:30px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}.lede{color:var(--muted);max-width:720px;margin:0 0 28px;font-size:16px}
+h1{font-size:30px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}.lede{color:var(--muted);max-width:760px;margin:0 0 32px;font-size:16px}
+.group{margin:0 0 40px}
+.group-title{font-size:21px;margin:0 0 4px;letter-spacing:-.01em}
+.group-intro{color:var(--muted);max-width:760px;margin:0 0 16px;font-size:14.5px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column}
 .problem{align-self:flex-start;font-size:12px;font-weight:600;background:var(--tag);color:var(--tag-fg);padding:2px 8px;border-radius:999px}
@@ -25,12 +28,11 @@ code{font:12px ui-monospace,Menlo,monospace;color:var(--muted)}
 </head>
 <body>
 <main>
-<h1>Five common AI failure modes, and code that addresses them</h1>
-<p class="lede">Each demo takes one problem most AI teams run into and handles it with plain, testable code around the model, not with a cleverer prompt.
-They are live: the real Python code from each repository runs in your browser.</p>
-<div class="grid">
+<h1>AI demos</h1>
+<p class="lede">Two sets of small, open tools: a handful that defang common AI failure modes, and a day-to-day
+toolkit for forward-deployed engineering. Every one is live — the real Python code from each repository
+runs in your browser — and each is handled with plain, testable code around the model, not a cleverer prompt.</p>
 <!-- DEMOS -->
-</div>
 <section class="how">
 <h3>How these demos run</h3>
 <p>The page loads Python compiled to WebAssembly (<a href="https://pyodide.org">Pyodide</a>) plus each demo's code, then answers the demo's API calls inside your browser tab.
