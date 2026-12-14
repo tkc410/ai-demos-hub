@@ -54,6 +54,26 @@ DEMOS = [
               "a person approving risky actions, and a drift alarm that switches auto-approval off.",
      "result": "Every job leaves a receipt that shows who decided, on what evidence, and why.",
      "try": "Run the injection case, then open Gate & drift."},
+    {"slug": "repo-brief", "repo": "repo-brief", "problem": "Onboarding to an unfamiliar codebase",
+     "pitch": "Dropped into a new customer repo, you need the lay of the land fast. repo-brief reads the tree and "
+              "reports what it is, where to start, what to handle with care (auth, payments, raw SQL), and the hotspots.",
+     "result": "A day-one landing brief from deterministic analysis; the model adds judgement on top, never instead.",
+     "try": "Open claims-api (a backend) and agent-portal (a frontend) and compare their briefs."},
+    {"slug": "scope-shaper", "repo": "scope-shaper", "problem": "Scoping an ambiguous ask",
+     "pitch": "Customer notes are vague and full of holes. scope-shaper pulls out deliverables, assumptions and risks, "
+              "then runs a gap finder that flags the questions you must answer before design can start.",
+     "result": "A structured scope plus the blocking open questions a vague ask leaves unanswered; paste your own notes too.",
+     "try": "Open the vague chatbot-poc to watch the gap finder light up, then the well-scoped one for contrast."},
+    {"slug": "data-profiler", "repo": "data-profiler", "problem": "Understanding a customer data dump",
+     "pitch": "Handed a messy CSV, you need its shape and its landmines before anything touches a model. data-profiler "
+              "reads it locally and reports schema, data quality, and which columns hold PII (emails, cards, SSNs).",
+     "result": "A full profile with per-column sensitivity flags and mask/drop/review calls; sensitive values are never shown.",
+     "try": "Profile customers.csv to see the PII flags, or paste your own CSV. Nothing leaves your browser."},
+    {"slug": "status-rollup", "repo": "status-rollup", "problem": "Reporting across many engagements",
+     "pitch": "An FDE manager reports two ways at once: an honest internal exec summary and a customer-safe update. "
+              "status-rollup rolls up per-engagement status into both, and the customer view can't leak internal notes.",
+     "result": "One portfolio RAG dashboard plus per-customer updates; the internal/customer split is enforced, not trusted.",
+     "try": "Open the red account (initech-chatbot) and compare its internal summary with its customer update."},
     {"slug": "compliance-review", "repo": "compliance-review-skill", "problem": "Reviewing AI pipeline changes",
      "pitch": "Deterministic rules check a pull request to an AI pipeline (thresholds, prompts, tools, eval "
               "evidence) before any model review runs.",

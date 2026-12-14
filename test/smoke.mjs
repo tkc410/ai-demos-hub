@@ -76,6 +76,64 @@ const suites = {
     const rp = call("POST", "/api/replay", { drift: 60 });
     check("replay runs with drift series", rp.status === 200 && JSON.stringify(rp.json).includes("series"), brief(rp));
   },
+  async "repo-brief"(call) {
+    const repos = call("GET", "/api/repos");
+    const ids = (repos.json || []).map((r) => r.id);
+    check("both sample repos listed", ids.includes("claims-api") && ids.includes("agent-portal"), brief(repos));
+    const b = call("GET", "/api/brief?id=claims-api");
+    const a = b.json?.analysis;
+    check("claims-api analyzed as Python", a?.summary?.primary_language === "Python", brief(b));
+    check("risky areas + secret surface found", (a?.risky_areas?.length || 0) >= 2 && (a?.secret_surface?.length || 0) >= 1, brief(a));
+    check("narrative is a landing brief", (b.json?.narrative || "").startsWith("# Landing brief"), brief(b.json?.narrative || ""));
+    const portal = call("GET", "/api/brief?id=agent-portal");
+    check("agent-portal analyzed as JavaScript, no tests", portal.json?.analysis?.summary?.primary_language === "JavaScript" && portal.json?.analysis?.tests?.present === false, brief(portal));
+    const bad = call("GET", "/api/brief?id=..%2f..");
+    check("path traversal rejected", bad.status === 404, brief(bad));
+  },
+  async "scope-shaper"(call) {
+    const samples = call("GET", "/api/samples");
+    check("samples listed", (samples.json || []).length >= 2, brief(samples));
+    const vague = call("GET", "/api/scope?id=chatbot-poc");
+    const g = vague.json?.gaps || [];
+    check("vague ask: gap finder flags missing dimensions", vague.status === 200 && g.filter((x) => x.status !== "addressed").length >= 5, brief(vague).slice(0, 200));
+    const posted = call("POST", "/api/scope", { text: "We want to build an integration with their CRM. Assuming they provide API access. Risk: timeline is unclear." });
+    const pj = JSON.stringify(posted.json);
+    check("paste-your-own notes scoped", posted.status === 200 && /deliverable/i.test(pj) && /question|gap/i.test(pj), brief(posted).slice(0, 200));
+    const bad = call("POST", "/api/scope", "not json");
+    check("bad JSON -> 400", bad.status === 400, brief(bad));
+    const trav = call("GET", "/api/scope?id=..%2f..");
+    check("path traversal rejected", trav.status === 404, brief(trav));
+  },
+  async "data-profiler"(call) {
+    const ds = call("GET", "/api/datasets");
+    check("datasets listed", (ds.json || []).some((d) => d.id === "customers.csv"), brief(ds));
+    const prof = call("GET", "/api/profile?id=customers.csv");
+    const p = prof.json?.profile;
+    const kinds = JSON.stringify(p?.sensitive || p || "");
+    check("customers.csv profiled", prof.status === 200 && (p?.columns?.length || p?.schema?.length || 0) > 3, brief(prof).slice(0, 200));
+    check("PII columns flagged (email, ssn)", /email/.test(kinds) && /ssn/.test(kinds), brief(kinds).slice(0, 200));
+    const raw = JSON.stringify(prof.json);
+    check("no raw SSN/email values leaked", !/\b\d{3}-\d{2}-\d{4}\b/.test(raw) && !/@example\.test/.test(raw), "leak check");
+    const posted = call("POST", "/api/profile", { text: "a,b\n1,x\n2,y\n", format: "csv" });
+    check("paste-your-own CSV works", posted.status === 200, brief(posted).slice(0, 150));
+    const bad = call("GET", "/api/profile?id=..%2f..");
+    check("path traversal rejected", bad.status === 404, brief(bad));
+  },
+  async "status-rollup"(call) {
+    const eng = call("GET", "/api/engagements");
+    check("engagements listed", (eng.json || []).length >= 3, brief(eng));
+    const rollup = call("GET", "/api/rollup");
+    const s = JSON.stringify(rollup.json);
+    check("portfolio rollup computed (RAG)", rollup.status === 200 && /red|green|yellow/i.test(s), brief(rollup));
+    const internal = call("GET", "/api/internal");
+    check("internal summary is markdown", internal.status === 200 && (internal.json?.markdown || "").length > 50, brief(internal));
+    const cust = call("GET", "/api/customer?id=initech-chatbot");
+    const md = (cust.json?.markdown || "").toLowerCase();
+    check("customer update returned", cust.status === 200 && md.length > 20, brief(cust));
+    check("customer update excludes internal notes", !md.includes("exec sponsor") && !md.includes("do not share") && !md.includes("margin"), brief(md.slice(0, 200)));
+    const bad = call("GET", "/api/customer?id=..%2f..");
+    check("unknown/traversal engagement rejected", bad.status === 404, brief(bad));
+  },
   async "compliance-review"(call) {
     const prs = call("GET", "/api/prs");
     check("2 sample PRs", prs.json?.length === 2, brief(prs));
